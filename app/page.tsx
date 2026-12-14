@@ -282,7 +282,7 @@ export default function HomePage() {
                             >
                                 <Link href={BUCHES_PATH} className={styles.noelLink}>
                                     <span className={styles.noelThumb}>
-                                        <Image src="/images/buches/chocolat-noisette.jpg" alt="" fill sizes="96px" />
+                                        <Image src="/images/buches/ensemble.jpg" alt="" fill sizes="96px" priority />
                                     </span>
                                     <span className={styles.noelText}>
                                         <span className={styles.noelBadge}>{t('noel.badge')}</span>

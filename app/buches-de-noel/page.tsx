@@ -80,7 +80,7 @@ export default function BuchesDeNoel() {
                                         src={b.image}
                                         alt={`Bûche glacée ${b.name}`}
                                         fill
-                                        sizes="(max-width: 600px) 70vw, 260px"
+                                        sizes="(max-width: 600px) 80vw, 260px"
                                     />
                                 </div>
                                 <div className={styles.bucheBody}>

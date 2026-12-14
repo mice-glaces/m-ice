@@ -112,10 +112,10 @@
 .photo {
     position: relative;
     width: 220px;
-    aspect-ratio: 1;
-    border-radius: 50%;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
-    box-shadow: 0 0 0 1px rgba(200, 155, 60, 0.5), 0 0 0 8px rgba(200, 155, 60, 0.08);
+    background: #f4f1ec;
+    box-shadow: 0 0 0 1px rgba(200, 155, 60, 0.5);
 }
 
 .photo img {
@@ -271,7 +271,7 @@
     }
 
     .photo {
-        width: min(240px, 70vw);
+        width: min(300px, 80vw);
     }
 
     .layers li {

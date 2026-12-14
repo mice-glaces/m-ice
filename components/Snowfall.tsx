@@ -21,6 +21,19 @@ export default function Snowfall({ density = 1 }: { density?: number }) {
         let width = 0, height = 0, frame = 0, last = 0, visible = true
         let flakes: Flake[] = []
 
+        // one pre-drawn flake, stamped with drawImage (much cheaper than arc + fill per flake)
+        const SPRITE = 16
+        const sprite = document.createElement('canvas')
+        sprite.width = sprite.height = SPRITE
+        const sctx = sprite.getContext('2d')
+        if (sctx) {
+            sctx.fillStyle = '#fff'
+            sctx.beginPath()
+            sctx.arc(SPRITE / 2, SPRITE / 2, SPRITE / 2, 0, Math.PI * 2)
+            sctx.fill()
+        }
+        const FRAME_MS = 1000 / 30 // 30 images/s suffit pour de la neige
+
         const makeFlake = (anywhere: boolean): Flake => {
             const r = 0.8 + Math.random() ** 2 * 2.6
             return {
@@ -36,32 +49,37 @@ export default function Snowfall({ density = 1 }: { density?: number }) {
         }
 
         const resize = () => {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2)
-            width = canvas.clientWidth
-            height = canvas.clientHeight
-            canvas.width = width * dpr
-            canvas.height = height * dpr
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-            const count = Math.round(Math.min(110, (width * height) / 11000) * density)
+            // flakes are soft dots: drawing at 1x keeps the canvas light on retina screens
+            const w = canvas.clientWidth
+            const h = canvas.clientHeight
+            if (w === width && Math.abs(h - height) < 120 && flakes.length) {
+                // mobile address bar showing/hiding: keep the flakes, just resize
+                height = h
+                canvas.height = h
+                return
+            }
+            width = w
+            height = h
+            canvas.width = width
+            canvas.height = height
+            const count = Math.round(Math.min(70, (width * height) / 16000) * density)
             flakes = Array.from({ length: count }, () => makeFlake(true))
         }
 
         const draw = (now: number) => {
-            const dt = Math.min((now - last) / 1000, 0.05)
+            frame = requestAnimationFrame(draw)
+            if (now - last < FRAME_MS - 2) return
+            const dt = Math.min((now - last) / 1000, 0.1)
             last = now
             ctx.clearRect(0, 0, width, height)
-            ctx.fillStyle = '#fff'
             for (const f of flakes) {
                 f.y += f.vy * dt
                 f.phase += dt * 0.8
                 const x = f.x + Math.sin(f.phase) * f.sway
                 if (f.y - f.r > height) Object.assign(f, makeFlake(false))
                 ctx.globalAlpha = f.alpha
-                ctx.beginPath()
-                ctx.arc(x, f.y, f.r, 0, Math.PI * 2)
-                ctx.fill()
+                ctx.drawImage(sprite, x - f.r, f.y - f.r, f.r * 2, f.r * 2)
             }
-            frame = requestAnimationFrame(draw)
         }
 
         const start = () => {
