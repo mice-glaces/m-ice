@@ -7,6 +7,7 @@ import PageHero from '@/components/PageHero'
 import styles from './page.module.css'
 import { LOCATIONS } from '@/context/LocationContext'
 import { useTranslation } from '@/context/LanguageContext'
+import { siteMailto } from '@/data/site'
 
 const fadeInUp = {
     initial: { opacity: 0, y: 30 },
@@ -62,7 +63,7 @@ export default function NousTrouverPage() {
                                         </a>
                                     </p>
                                     <p>
-                                        <a href={`mailto:${loc.email.toLowerCase()}`} className={styles.link}>
+                                        <a href={siteMailto(loc.email)} className={styles.link}>
                                             {loc.email.toLowerCase()}
                                         </a>
                                     </p>

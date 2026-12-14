@@ -7,6 +7,7 @@ import PageHero from '@/components/PageHero'
 import styles from './page.module.css'
 import { LOCATIONS, useLocation } from '@/context/LocationContext'
 import { useTranslation } from '@/context/LanguageContext'
+import { SITE_SIGNATURE, siteMailto } from '@/data/site'
 
 const fadeInUp = {
     initial: { opacity: 0, y: 30 },
@@ -51,6 +52,7 @@ export default function ContactPage() {
         if (formType === 'professionnel') {
             lines.push(`${get('company')}${activityLabel ? ` (${activityLabel})` : ''}`)
         }
+        lines.push('', SITE_SIGNATURE)
         const mailto = `mailto:${shop.email.toLowerCase()}`
             + `?subject=${encodeURIComponent(subject)}`
             + `&body=${encodeURIComponent(lines.join('\n'))}`
@@ -309,7 +311,7 @@ export default function ContactPage() {
                                         </div>
                                         <div className={styles.sidebarItem}>
                                             <span className={styles.sidebarLabel}>Email {loc.shortName}</span>
-                                            <a href={`mailto:${loc.email.toLowerCase()}`} className={styles.sidebarLink}>
+                                            <a href={siteMailto(loc.email)} className={styles.sidebarLink}>
                                                 {loc.email.toLowerCase()}
                                             </a>
                                         </div>

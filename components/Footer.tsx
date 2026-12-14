@@ -6,6 +6,7 @@ import { Instagram, Phone, MapPin, Mail } from 'lucide-react'
 import { useLocation } from '@/context/LocationContext'
 import { useTranslation } from '@/context/LanguageContext'
 import styles from './Footer.module.css'
+import { siteMailto } from '@/data/site'
 
 export default function Footer() {
     const currentYear = new Date().getFullYear()
@@ -84,7 +85,7 @@ export default function Footer() {
                             </div>
                             <div className={styles.contactItem}>
                                 <Mail size={16} className={styles.contactIcon} />
-                                <a href={`mailto:${currentLocation.email}`} className={styles.link}>{currentLocation.email}</a>
+                                <a href={siteMailto(currentLocation.email)} className={styles.link}>{currentLocation.email}</a>
                             </div>
                         </div>
                     </div>

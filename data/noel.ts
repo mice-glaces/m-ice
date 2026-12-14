@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { SITE_SIGNATURE } from './site'
 
 // Christmas 2026 ice-cream logs, from the shop's own flyer.
 // Change SEASON_END (or the content below) for next year: the home banner, the snow
@@ -60,10 +61,10 @@ export const BUCHES: Buche[] = [
 ]
 
 const smsNumber = BUCHE_ORDER.sms.replace(/\s+/g, '')
-const orderBody = 'Bonjour, je souhaite réserver une bûche glacée.\n\nParfum :\nTaille (4 ou 6 personnes) :\nDate de retrait :\nLieu de retrait (Embrun ou Saint-Jean-Saint-Nicolas) :\nNom :'
+const orderBody = 'Bonjour, je souhaite réserver une bûche glacée.\n\nParfum :\nTaille (4 ou 6 personnes) :\nDate de retrait :\nLieu de retrait (Embrun ou Saint-Jean-Saint-Nicolas) :\nNom :\n\n— ' + SITE_SIGNATURE
 
 export const ORDER_SMS_HREF = `sms:${smsNumber}?&body=${encodeURIComponent(orderBody)}`
-export const ORDER_MAIL_HREF = `mailto:${BUCHE_ORDER.email}?subject=${encodeURIComponent('Réservation bûche glacée')}&body=${encodeURIComponent(orderBody)}`
+export const ORDER_MAIL_HREF = `mailto:${BUCHE_ORDER.email}?subject=${encodeURIComponent("[Site M'Ice] Réservation bûche glacée")}&body=${encodeURIComponent(orderBody)}`
 
 /**
  * True while the Christmas season is on. Always false on the server and on the first
