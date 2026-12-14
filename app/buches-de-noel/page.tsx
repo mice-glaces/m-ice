@@ -29,7 +29,7 @@ export default function BuchesDeNoel() {
                 <PageHero
                     title="Nos bûches glacées"
                     subtitle="Noël 2026, précommandes ouvertes"
-                    backgroundImage="/images/hero_final_unzoomed.png"
+                    backgroundImage="/images/hero-glaces.jpg"
                     compact
                 />
                 {!closed && <Snowfall density={0.8} />}

@@ -52,7 +52,7 @@ export default function FAQPage() {
             <PageHero
                 title="Questions Fréquentes"
                 subtitle="Retrouvez les réponses à vos questions les plus courantes"
-                backgroundImage="/images/hero_final_unzoomed.png"
+                backgroundImage="/images/hero-glaces.jpg"
                 compact
             />
 

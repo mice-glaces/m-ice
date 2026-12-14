@@ -107,7 +107,7 @@ export default function ContactPage() {
             <PageHero
                 title={t('contact.title')}
                 subtitle={t('contact.subtitle')}
-                backgroundImage="/images/hero_final_unzoomed.png"
+                backgroundImage="/images/hero-glaces.jpg"
                 compact
             />
 

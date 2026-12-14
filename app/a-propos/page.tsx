@@ -57,7 +57,7 @@ export default function AProposPage() {
             <section className={styles.hero}>
                 <div className={styles.heroBackground}>
                     <Image
-                        src="/images/hero_final_unzoomed.png"
+                        src="/images/hero-glaces.jpg"
                         alt="M'Ice Glacier Artisanal"
                         fill
                         priority
@@ -127,7 +127,7 @@ export default function AProposPage() {
                         >
                             <div className={styles.storyImage}>
                                 <Image
-                                    src="/images/hero_final_unzoomed.png"
+                                    src="/images/hero-glaces.jpg"
                                     alt="Notre laboratoire artisanal M'Ice"
                                     fill
                                     sizes="(max-width: 768px) 100vw, 50vw"

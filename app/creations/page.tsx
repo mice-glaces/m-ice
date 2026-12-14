@@ -89,7 +89,7 @@ export default function NosCreations() {
             <PageHero
                 title={t('section.creations.title')}
                 subtitle={t('creations.subtitle')}
-                backgroundImage="/images/hero_final_unzoomed.png"
+                backgroundImage="/images/hero-glaces.jpg"
                 compact
             />
 

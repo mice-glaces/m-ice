@@ -226,13 +226,12 @@ export default function HomePage() {
             <section className={styles.hero}>
                 <div className={styles.heroBackground}>
                     <Image
-                        src="/images/hero_final_unzoomed.png"
+                        src="/images/hero-glaces.jpg"
                         alt="Glaces artisanales M'Ice"
                         fill
                         priority
                         sizes="100vw"
-                        // darkened by the overlay: a lighter encode is invisible and halves the bytes
-                        quality={60}
+                        quality={75}
                         className={styles.heroImage}
                     />
                     <div className={styles.heroOverlay} />

@@ -310,7 +310,7 @@ export default function NosGlacesPage() {
             <PageHero
                 title={t('nav.flavors')}
                 subtitle={t('hero.description').split('\n')[0]}
-                backgroundImage="/images/hero_final_unzoomed.png"
+                backgroundImage="/images/hero-glaces.jpg"
                 compact
             />
 

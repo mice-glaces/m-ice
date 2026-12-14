@@ -49,7 +49,7 @@ export const metadata: Metadata = {
         type: 'website',
         locale: 'fr_FR',
         siteName: SITE_NAME,
-        images: [{ url: '/images/hero_final_unzoomed.png', alt: "Glaces artisanales M'Ice" }],
+        images: [{ url: '/images/hero-glaces.jpg', alt: "Glaces artisanales M'Ice" }],
     },
 }
 
@@ -61,7 +61,7 @@ const jsonLd = {
         '@id': `${SITE_URL}/#${loc.id}`,
         name: loc.name,
         url: SITE_URL,
-        image: `${SITE_URL}/images/hero_final_unzoomed.png`,
+        image: `${SITE_URL}/images/hero-glaces.jpg`,
         logo: `${SITE_URL}/images/branding/logo.jpg`,
         telephone: `+33${loc.phone.replace(/\s/g, '').slice(1)}`,
         email: loc.email.toLowerCase(),

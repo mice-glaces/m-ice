@@ -29,7 +29,7 @@ export default function NousTrouverPage() {
             <PageHero
                 title={t('findus.title')}
                 subtitle={t('findus.subtitle')}
-                backgroundImage="/images/hero_final_unzoomed.png"
+                backgroundImage="/images/hero-glaces.jpg"
                 compact
             />
 
