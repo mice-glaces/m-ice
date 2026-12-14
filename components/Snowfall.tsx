@@ -15,6 +15,9 @@ export default function Snowfall({ density = 1 }: { density?: number }) {
         const canvas = canvasRef.current
         if (!canvas) return
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        // skip on modest devices, where the animation would compete with scrolling
+        const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
+        if ((nav.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory || 8) <= 3 || nav.connection?.saveData) return
         const ctx = canvas.getContext('2d')
         if (!ctx) return
 
