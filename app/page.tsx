@@ -8,6 +8,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import styles from './page.module.css'
 import { useTranslation } from '@/context/LanguageContext'
 import { LOCATIONS } from '@/data/locations'
+import Snowfall from '@/components/Snowfall'
+import { BUCHES_PATH, useChristmasSeason } from '@/data/noel'
 
 const fadeInUp = {
     initial: { opacity: 0, y: 30 },
@@ -139,17 +141,11 @@ const featuredCreations = [
     },
     {
         id: 'c4',
-        name: 'Bûchette Vanille-Fraise',
-        description: 'De retour en décembre 2026.',
+        nameKey: 'noel.title',
         category: 'Bûchettes glacées',
         categoryKey: 'buchette',
-        image: '/images/buchettes/vanille-framboise.jpg',
-        scale: 1.0,
-        yOffset: 0,
-        xOffset: 0,
-        brightness: 0.97,
-        contrast: 1.25,
-        isUnavailable: true
+        image: '/images/buches/chocolat-noisette.jpg',
+        href: BUCHES_PATH,
     },
 ]
 
@@ -222,6 +218,8 @@ export default function HomePage() {
         return () => window.removeEventListener('keydown', onKey)
     }, [selectedFlavor])
 
+    const christmas = useChristmasSeason()
+
     return (
         <>
             {/* Hero Section */}
@@ -240,6 +238,8 @@ export default function HomePage() {
                     <div className={styles.heroOverlay} />
                 </div>
 
+                {christmas && <Snowfall />}
+
                 <div className={styles.heroContent}>
                     <motion.h1 
                         className={styles.heroTitle}
@@ -257,7 +257,7 @@ export default function HomePage() {
                         initial={{ y: 14 }}
                         animate={{ y: 0 }}
                         transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                        dangerouslySetInnerHTML={{ __html: t('hero.description').replace(/\n/g, '<br />') }}
+                        dangerouslySetInnerHTML={{ __html: t('hero.description').replace(/\n/g, ' <br />') }}
                     />
                     
                     <motion.div 
@@ -270,6 +270,35 @@ export default function HomePage() {
                             {t('hero.cta')}
                         </Link>
                     </motion.div>
+
+                    {/* Christmas pre-orders: arrives a beat after the title, with the snow */}
+                    <AnimatePresence>
+                        {christmas && (
+                            <motion.div
+                                className={styles.noelCard}
+                                initial={{ opacity: 0, y: 24 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.9, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                            >
+                                <Link href={BUCHES_PATH} className={styles.noelLink}>
+                                    <span className={styles.noelThumb}>
+                                        <Image src="/images/buches/chocolat-noisette.jpg" alt="" fill sizes="96px" />
+                                    </span>
+                                    <span className={styles.noelText}>
+                                        <span className={styles.noelBadge}>{t('noel.badge')}</span>
+                                        <span className={styles.noelTitle}>{t('noel.title')}</span>
+                                        <span className={styles.noelMeta}>{t('noel.preorder')}</span>
+                                        <span className={styles.noelMeta}>
+                                            {t('noel.prices').split(', ').map((p, i, all) => (
+                                                <span key={p} className={styles.nowrap}>{p}{i < all.length - 1 ? ', ' : ''}</span>
+                                            ))}
+                                        </span>
+                                        <span className={styles.noelCta}>{t('noel.cta')}<ArrowRight size={16} aria-hidden="true" /></span>
+                                    </span>
+                                </Link>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
                 </div>
 
                 {/* Where to find us, straight from the first screen */}
@@ -399,6 +428,19 @@ export default function HomePage() {
                         <div className={styles.sliderTrack} ref={creationsSlider.ref} onScroll={creationsSlider.update}>
                             {featuredCreations.map((product: any) => (
                                 <div key={product.id} className={styles.sliderItem}>
+                                    {product.href ? (
+                                        <Link href={product.href} className={styles.productCard}>
+                                            <div className={styles.productImage}>
+                                                <span className={styles.productRound}>
+                                                    <Image src={product.image} alt="" fill sizes="(max-width: 768px) 85vw, 280px" className={styles.productImg} />
+                                                </span>
+                                            </div>
+                                            <div className={styles.productContent}>
+                                                <h3 className={styles.productName}>{t(product.nameKey)}</h3>
+                                                <span className={styles.productKind}>{t(christmas ? 'creations.buchette.available' : 'creations.buchette.comingSoon')}</span>
+                                            </div>
+                                        </Link>
+                                    ) : (
                                     <div
                                         className={`${styles.productCard} ${product.isUnavailable ? styles.productCardUnavailable : ''}`}
                                         onClick={product.isUnavailable ? undefined : () => setSelectedFlavor(product)}
@@ -430,6 +472,7 @@ export default function HomePage() {
                                             <span className={styles.productKind}>{t('creations.' + product.categoryKey)}</span>
                                         </div>
                                     </div>
+                                    )}
                                 </div>
                             ))}
                         </div>

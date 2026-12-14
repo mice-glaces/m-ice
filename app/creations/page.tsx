@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Cake, X, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import { BUCHES_PATH, useChristmasSeason } from '@/data/noel'
 import PageHero from '@/components/PageHero'
 import styles from './page.module.css'
 import { useTranslation } from '@/context/LanguageContext'
@@ -74,6 +75,7 @@ const CREATIONS_DATA: CreationCategory[] = [
 export default function NosCreations() {
     const [selectedItem, setSelectedItem] = useState<any>(null);
     const { t } = useTranslation();
+    const christmas = useChristmasSeason();
 
     useEffect(() => {
         if (!selectedItem) return
@@ -99,8 +101,11 @@ export default function NosCreations() {
                             <div className={styles.categoryHeader}>
                                 <h2 className={styles.categoryTitle}>{t('creations.' + group.categoryKey)}</h2>
                                 {group.categoryKey === "buchette" && (
-                                    <p style={{ color: 'var(--color-accent)', fontStyle: 'italic', marginTop: '10px', fontSize: '1.1rem', fontWeight: 500 }}>
-                                        {t('creations.buchette.comingSoon')}
+                                    <p style={{ color: 'var(--color-accent-dark)', fontStyle: 'italic', marginTop: '10px', fontSize: '1.1rem', fontWeight: 500 }}>
+                                        {t(christmas ? 'creations.buchette.available' : 'creations.buchette.comingSoon')}{' '}
+                                        <Link href={BUCHES_PATH} style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                                            {t('creations.buchette.link')}
+                                        </Link>
                                     </p>
                                 )}
                             </div>

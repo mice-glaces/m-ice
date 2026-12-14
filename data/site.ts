@@ -14,6 +14,7 @@ export const ROUTES = [
     '/',
     '/nos-glaces',
     '/creations',
+    '/buches-de-noel',
     '/a-propos',
     '/nous-trouver',
     '/contact',

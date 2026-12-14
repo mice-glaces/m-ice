@@ -8,6 +8,7 @@ import LocationSelector from './LocationSelector'
 import LanguageSelector from './LanguageSelector'
 import { useTranslation } from '@/context/LanguageContext'
 import styles from './Header.module.css'
+import { BUCHES_PATH, useChristmasSeason } from '@/data/noel'
 
 const navKeys = [
     { href: '/', key: 'nav.home' },
@@ -22,6 +23,11 @@ export default function Header() {
     const [isScrolled, setIsScrolled] = useState(false)
     const { t } = useTranslation()
     const pathname = usePathname()
+    const christmas = useChristmasSeason()
+    // seasonal entry, right after the creations
+    const items = christmas
+        ? [...navKeys.slice(0, 3), { href: BUCHES_PATH, key: 'nav.noel', seasonal: true }, ...navKeys.slice(3)]
+        : navKeys
 
     useEffect(() => {
         const handleScroll = () => {
@@ -73,13 +79,13 @@ export default function Header() {
 
                 <nav className={`${styles.nav} ${isMenuOpen ? styles.navOpen : ''}`}>
                     <ul className={styles.navList}>
-                        {navKeys.map((item) => {
+                        {items.map((item: { href: string; key: string; seasonal?: boolean }) => {
                             const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
                             return (
                                 <li key={item.href} className={styles.navItem}>
                                     <Link
                                         href={item.href}
-                                        className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+                                        className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''} ${item.seasonal ? styles.navLinkSeasonal : ''}`}
                                         aria-current={isActive ? 'page' : undefined}
                                         onClick={() => setIsMenuOpen(false)}
                                     >
