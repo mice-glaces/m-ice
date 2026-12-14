@@ -842,16 +842,25 @@
     }
 }
 
-/* Round photo crop for creations shot on a background (Christmas logs) */
+/* Round photo crop for creations shot on a background (Christmas logs):
+   a crisp circle with a fine gold ring, no feathered mask */
 .productRound {
     position: absolute;
-    inset: 6%;
+    inset: 8%;
     border-radius: 50%;
     overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(200, 155, 60, 0.55), 0 0 0 7px #fff, 0 0 0 8px rgba(200, 155, 60, 0.35);
 }
 
-.productRound img {
+.productRoundImg {
     object-fit: cover;
+    object-position: center 45%;
+    transform: scale(1);
+    transition: transform 0.9s var(--ease-out-expo);
+}
+
+.productCard:hover .productRoundImg {
+    transform: scale(1.05);
 }
 
 .nowrap {

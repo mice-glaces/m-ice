@@ -431,7 +431,7 @@ export default function HomePage() {
                                         <Link href={product.href} className={styles.productCard}>
                                             <div className={styles.productImage}>
                                                 <span className={styles.productRound}>
-                                                    <Image src={product.image} alt="" fill sizes="(max-width: 768px) 85vw, 280px" className={styles.productImg} />
+                                                    <Image src={product.image} alt="" fill sizes="(max-width: 768px) 85vw, 280px" className={styles.productRoundImg} />
                                                 </span>
                                             </div>
                                             <div className={styles.productContent}>
