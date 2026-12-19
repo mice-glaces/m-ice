@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
     title: "Créations glacées",
-    description: "Nougats glacés, macarons glacés et bûchettes : les desserts glacés artisanaux M'Ice pour vos fêtes et repas de famille.",
+    description: "Bûchettes glacées artisanales M'Ice, à découvrir dans nos boutiques de Saint-Jean-Saint-Nicolas et d'Embrun, en quantité très limitée.",
     alternates: { canonical: '/creations' },
 }
 

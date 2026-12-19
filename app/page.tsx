@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect, useCallback, RefObject } from 'react'
+import { Fragment, useState, useRef, useEffect, useCallback, RefObject } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
@@ -10,6 +10,7 @@ import { useTranslation } from '@/context/LanguageContext'
 import { LOCATIONS } from '@/data/locations'
 import Snowfall from '@/components/Snowfall'
 import { BUCHES_PATH, useChristmasSeason } from '@/data/noel'
+import { BUCHETTES } from '@/data/buchettes'
 
 const fadeInUp = {
     initial: { opacity: 0, y: 30 },
@@ -114,39 +115,9 @@ const featuredProducts = [
 ]
 
 const featuredCreations = [
-    {
-        id: 'c1',
-        name: 'Nougat Glacé',
-        description: 'Miel de montagne, amandes et pistaches torréfiées.',
-        category: 'Nougats glacés',
-        categoryKey: 'nougat',
-        image: '/images/original/nougat-glace.jpg',
-        scale: 1.0,
-        brightness: 0.95,
-        contrast: 1.1
-    },
-
-    {
-        id: 'c3',
-        name: 'Macarons Glacés',
-        description: "L'élégance du macaron alliée à la fraîcheur de nos sorbets.",
-        category: 'Macarons glacés',
-        categoryKey: 'macaron',
-        image: '/images/macarons/mangue.jpg',
-        scale: 0.83,
-        yOffset: 16,
-        xOffset: 0,
-        brightness: 1.05,
-        contrast: 1.50
-    },
-    {
-        id: 'c4',
-        nameKey: 'noel.title',
-        category: 'Bûchettes glacées',
-        categoryKey: 'buchette',
-        image: '/images/buches/chocolat-noisette.jpg',
-        href: BUCHES_PATH,
-    },
+    { id: 'noel', nameKey: 'noel.title', image: '/images/buches/chocolat-noisette.jpg', href: BUCHES_PATH, seasonal: true },
+    // no photo of this season's mini-logs: a cream disc listing the flavours instead
+    { id: 'buchettes', nameKey: 'creations.buchette', href: '/creations' },
 ]
 
 const values = [
@@ -289,7 +260,7 @@ export default function HomePage() {
                                         <span className={styles.noelMeta}>{t('noel.preorder')}</span>
                                         <span className={styles.noelMeta}>
                                             {t('noel.prices').split(', ').map((p, i, all) => (
-                                                <span key={p} className={styles.nowrap}>{p}{i < all.length - 1 ? ', ' : ''}</span>
+                                                <Fragment key={p}><span className={styles.nowrap}>{p}{i < all.length - 1 ? ',' : ''}</span>{i < all.length - 1 ? ' ' : ''}</Fragment>
                                             ))}
                                         </span>
                                         <span className={styles.noelCta}>{t('noel.cta')}<ArrowRight size={16} aria-hidden="true" /></span>
@@ -427,51 +398,27 @@ export default function HomePage() {
                         <div className={styles.sliderTrack} ref={creationsSlider.ref} onScroll={creationsSlider.update}>
                             {featuredCreations.map((product: any) => (
                                 <div key={product.id} className={styles.sliderItem}>
-                                    {product.href ? (
-                                        <Link href={product.href} className={styles.productCard}>
-                                            <div className={styles.productImage}>
+                                    <Link href={product.href} className={styles.productCard}>
+                                        <div className={styles.productImage}>
+                                            {product.image ? (
                                                 <span className={styles.productRound}>
                                                     <Image src={product.image} alt="" fill sizes="(max-width: 768px) 85vw, 280px" className={styles.productRoundImg} />
                                                 </span>
-                                            </div>
-                                            <div className={styles.productContent}>
-                                                <h3 className={styles.productName}>{t(product.nameKey)}</h3>
-                                                <span className={styles.productKind}>{t(christmas ? 'creations.buchette.available' : 'creations.buchette.comingSoon')}</span>
-                                            </div>
-                                        </Link>
-                                    ) : (
-                                    <div
-                                        className={`${styles.productCard} ${product.isUnavailable ? styles.productCardUnavailable : ''}`}
-                                        onClick={product.isUnavailable ? undefined : () => setSelectedFlavor(product)}
-                                        onKeyDown={product.isUnavailable ? undefined : (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedFlavor(product) } }}
-                                        role={product.isUnavailable ? undefined : 'button'}
-                                        tabIndex={product.isUnavailable ? undefined : 0}
-                                    >
-                                        <div className={styles.productImage}>
-                                            {product.isUnavailable ? (
-                                                <div className={styles.comingSoon}>
-                                                    {t('creations.buchette.comingSoon')}
-                                                </div>
                                             ) : (
-                                                 <Image
-                                                    src={product.image}
-                                                    alt={t('creation.' + product.id + '.name')}
-                                                    fill
-                                                    sizes="(max-width: 768px) 85vw, 280px"
-                                                    className={styles.productImg}
-                                                    style={{ 
-                                                        transform: `scale(${product.scale || 1}) translate(${product.xOffset || 0}px, ${product.yOffset || 0}px)`,
-                                                        filter: `brightness(${product.brightness || 1}) contrast(${product.contrast || 1})`
-                                                    }}
-                                                />
+                                                <span className={`${styles.productRound} ${styles.flavorDisc}`}>
+                                                    {BUCHETTES.map((b) => <span key={b.id}>{b.name}</span>)}
+                                                </span>
                                             )}
                                         </div>
                                         <div className={styles.productContent}>
-                                            <h3 className={styles.productName}>{t('creation.' + product.id + '.name')}</h3>
-                                            <span className={styles.productKind}>{t('creations.' + product.categoryKey)}</span>
+                                            <h3 className={styles.productName}>{product.nameKey ? t(product.nameKey) : product.name}</h3>
+                                            <span className={styles.productKind}>
+                                                {product.seasonal
+                                                    ? t(christmas ? 'creations.buchette.available' : 'creations.buchette.comingSoon')
+                                                    : t('creations.buchette.inStoreShort')}
+                                            </span>
                                         </div>
-                                    </div>
-                                    )}
+                                    </Link>
                                 </div>
                             ))}
                         </div>
