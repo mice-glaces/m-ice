@@ -8,6 +8,9 @@ import { SITE_SIGNATURE } from './site'
 // and the menu link disappear on their own once that date has passed.
 export const SEASON_END = new Date('2026-12-25T00:00:00+01:00')
 
+/** Every log is sold: reservations closed. Set back to false to reopen sales next year. */
+export const SOLD_OUT = true
+
 export const BUCHES_PATH = '/buches-de-noel'
 
 export const BUCHE_PRICES = [

@@ -9,7 +9,7 @@ import styles from './page.module.css'
 import { useTranslation } from '@/context/LanguageContext'
 import { LOCATIONS } from '@/data/locations'
 import Snowfall from '@/components/Snowfall'
-import { BUCHES_PATH, useChristmasSeason } from '@/data/noel'
+import { BUCHES_PATH, SOLD_OUT, useChristmasSeason } from '@/data/noel'
 import { BUCHETTES } from '@/data/buchettes'
 
 const fadeInUp = {
@@ -250,20 +250,26 @@ export default function HomePage() {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.9, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
                             >
-                                <Link href={BUCHES_PATH} className={styles.noelLink}>
+                                <Link href={SOLD_OUT ? '/creations' : BUCHES_PATH} className={styles.noelLink}>
                                     <span className={styles.noelThumb}>
                                         <Image src="/images/buches/ensemble.jpg" alt="" fill sizes="96px" priority />
                                     </span>
                                     <span className={styles.noelText}>
                                         <span className={styles.noelBadge}>{t('noel.badge')}</span>
                                         <span className={styles.noelTitle}>{t('noel.title')}</span>
-                                        <span className={styles.noelMeta}>{t('noel.preorder')}</span>
-                                        <span className={styles.noelMeta}>
-                                            {t('noel.prices').split(', ').map((p, i, all) => (
-                                                <Fragment key={p}><span className={styles.nowrap}>{p}{i < all.length - 1 ? ',' : ''}</span>{i < all.length - 1 ? ' ' : ''}</Fragment>
-                                            ))}
-                                        </span>
-                                        <span className={styles.noelCta}>{t('noel.cta')}<ArrowRight size={16} aria-hidden="true" /></span>
+                                        {SOLD_OUT ? (
+                                            <span className={styles.noelMeta}>{t('noel.soldOut')}</span>
+                                        ) : (
+                                            <>
+                                                <span className={styles.noelMeta}>{t('noel.preorder')}</span>
+                                                <span className={styles.noelMeta}>
+                                                    {t('noel.prices').split(', ').map((p, i, all) => (
+                                                        <Fragment key={p}><span className={styles.nowrap}>{p}{i < all.length - 1 ? ',' : ''}</span>{i < all.length - 1 ? ' ' : ''}</Fragment>
+                                                    ))}
+                                                </span>
+                                            </>
+                                        )}
+                                        <span className={styles.noelCta}>{t(SOLD_OUT ? 'noel.soldOutCta' : 'noel.cta')}<ArrowRight size={16} aria-hidden="true" /></span>
                                     </span>
                                 </Link>
                             </motion.div>
@@ -414,7 +420,7 @@ export default function HomePage() {
                                             <h3 className={styles.productName}>{product.nameKey ? t(product.nameKey) : product.name}</h3>
                                             <span className={styles.productKind}>
                                                 {product.seasonal
-                                                    ? t(christmas ? 'creations.buchette.available' : 'creations.buchette.comingSoon')
+                                                    ? t(SOLD_OUT ? 'noel.soldOutShort' : christmas ? 'creations.buchette.available' : 'creations.buchette.comingSoon')
                                                     : t('creations.buchette.inStoreShort')}
                                             </span>
                                         </div>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { BUCHES_PATH, useChristmasSeason } from '@/data/noel'
+import { BUCHES_PATH, SOLD_OUT, useChristmasSeason } from '@/data/noel'
 import { BUCHETTES } from '@/data/buchettes'
 import PageHero from '@/components/PageHero'
 import styles from './page.module.css'
@@ -46,7 +46,7 @@ export default function NosCreations() {
                         </ul>
                     </motion.div>
 
-                    {christmas && (
+                    {christmas && !SOLD_OUT && (
                         <p className={styles.noelNote}>
                             {t('creations.buchette.available')}.{' '}
                             <Link href={BUCHES_PATH}>{t('creations.buchette.link')}</Link>

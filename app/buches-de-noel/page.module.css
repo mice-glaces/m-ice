@@ -13,6 +13,26 @@
     white-space: nowrap;
 }
 
+.closed a {
+    color: var(--color-accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.closedText {
+    margin-top: var(--space-xl);
+    text-align: center;
+    color: var(--color-text-light);
+}
+
+.closedPickup {
+    margin-top: var(--space-md);
+    text-align: center;
+    font-size: var(--text-lg);
+    line-height: 1.8;
+    color: var(--color-text-light);
+}
+
 .closed {
     background: var(--color-cream);
     color: var(--color-primary);

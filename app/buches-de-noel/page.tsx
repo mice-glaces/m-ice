@@ -8,7 +8,7 @@ import { Mail, MessageSquare } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import Snowfall from '@/components/Snowfall'
 import {
-    BUCHES, BUCHE_PRICES, BUCHE_ORDER, ORDER_MAIL_HREF, ORDER_SMS_HREF, SEASON_END,
+    BUCHES, BUCHE_PRICES, BUCHE_ORDER, ORDER_MAIL_HREF, ORDER_SMS_HREF, SEASON_END, SOLD_OUT,
 } from '@/data/noel'
 import styles from './page.module.css'
 
@@ -20,24 +20,27 @@ const reveal = {
 }
 
 export default function BuchesDeNoel() {
-    const [closed, setClosed] = useState(false)
-    useEffect(() => { setClosed(Date.now() >= SEASON_END.getTime()) }, [])
+    const [seasonOver, setSeasonOver] = useState(false)
+    useEffect(() => { setSeasonOver(Date.now() >= SEASON_END.getTime()) }, [])
+    const closed = SOLD_OUT || seasonOver
 
     return (
         <>
             <div className={styles.heroWrap}>
                 <PageHero
                     title="Nos bûches glacées"
-                    subtitle="Noël 2026, précommandes ouvertes"
+                    subtitle={SOLD_OUT ? 'Noël 2026, toutes vendues' : 'Noël 2026, précommandes ouvertes'}
                     backgroundImage="/images/hero-glaces.jpg"
                     compact
                 />
-                {!closed && <Snowfall density={0.8} />}
+                {!seasonOver && <Snowfall density={0.8} />}
             </div>
 
             {closed && (
                 <p className={styles.closed} role="status">
-                    Les précommandes de bûches pour Noël 2026 sont terminées. Merci à tous, et rendez-vous l’hiver prochain !
+                    {SOLD_OUT
+                        ? <>Toutes nos bûches de Noël 2026 sont vendues : merci pour votre confiance ! Nos <Link href="/creations">bûchettes</Link> restent à découvrir en boutique, en stock très limité.</>
+                        : 'Les précommandes de bûches pour Noël 2026 sont terminées. Merci à tous, et rendez-vous l’hiver prochain !'}
                 </p>
             )}
 
@@ -49,7 +52,7 @@ export default function BuchesDeNoel() {
                         <p className={styles.introText}>
                             Confectionnées par nos petites mains, avec beaucoup d’amour, dans notre laboratoire au cœur du Champsaur.
                         </p>
-                        <p className={styles.limited}>Quantités limitées : pensez à réserver tôt.</p>
+                        {!closed && <p className={styles.limited}>Quantités limitées : pensez à réserver tôt.</p>}
                     </motion.div>
 
                     <motion.dl className={styles.prices} {...reveal} transition={{ ...reveal.transition, delay: 0.1 }}>
@@ -96,34 +99,58 @@ export default function BuchesDeNoel() {
                 </div>
             </section>
 
-            {/* How to order */}
-            <section className={`section ${styles.order}`} aria-labelledby="order-title">
-                <div className="container">
-                    <motion.div className={styles.orderInner} {...reveal}>
-                        <h2 id="order-title" className={styles.orderTitle}>Réserver votre bûche</h2>
+            {/* Sales closed: pickup reminder for those who reserved */}
+            {closed ? (
+                <section className={`section ${styles.order}`} aria-labelledby="order-title">
+                    <div className="container">
+                        <motion.div className={styles.orderInner} {...reveal}>
+                            <h2 id="order-title" className={styles.orderTitle}>Les réservations sont closes</h2>
+                            <p className={styles.closedText}>
+                                Vous avez réservé ? Votre bûche vous attend :
+                            </p>
+                            <p className={styles.closedPickup}>
+                                {BUCHE_ORDER.pickup.map((p) => (
+                                    <span key={p.place} className={styles.pickup}>
+                                        <strong>{p.place}</strong> : à partir du {p.from}
+                                    </span>
+                                ))}
+                            </p>
+                            <div className={styles.actions}>
+                                <Link href="/creations" className="btn btn--accent btn--lg">Voir nos bûchettes</Link>
+                            </div>
+                            <p className={styles.questions}>
+                                Une question ? <Link href="/contact">Contactez-nous</Link>, nous vous répondons avec plaisir.
+                            </p>
+                        </motion.div>
+                    </div>
+                </section>
+            ) : (
+                <section className={`section ${styles.order}`} aria-labelledby="order-title">
+                    <div className="container">
+                        <motion.div className={styles.orderInner} {...reveal}>
+                            <h2 id="order-title" className={styles.orderTitle}>Réserver votre bûche</h2>
 
-                        <ol className={styles.steps}>
-                            <li>
-                                <h3>Choisissez</h3>
-                                <p>Le parfum et la taille : 4&nbsp;personnes ({BUCHE_PRICES[0].price}&nbsp;€) ou 6&nbsp;personnes ({BUCHE_PRICES[1].price}&nbsp;€).</p>
-                            </li>
-                            <li>
-                                <h3>Écrivez-nous</h3>
-                                <p>Par SMS au {BUCHE_ORDER.sms} ou par email à {BUCHE_ORDER.email}, en indiquant la date et le lieu de retrait.</p>
-                            </li>
-                            <li>
-                                <h3>Venez la chercher</h3>
-                                <p>
-                                    {BUCHE_ORDER.pickup.map((p) => (
-                                        <span key={p.place} className={styles.pickup}>
-                                            <strong>{p.place}</strong> : à partir du {p.from}
-                                        </span>
-                                    ))}
-                                </p>
-                            </li>
-                        </ol>
+                            <ol className={styles.steps}>
+                                <li>
+                                    <h3>Choisissez</h3>
+                                    <p>Le parfum et la taille : 4&nbsp;personnes ({BUCHE_PRICES[0].price}&nbsp;€) ou 6&nbsp;personnes ({BUCHE_PRICES[1].price}&nbsp;€).</p>
+                                </li>
+                                <li>
+                                    <h3>Écrivez-nous</h3>
+                                    <p>Par SMS au {BUCHE_ORDER.sms} ou par email à {BUCHE_ORDER.email}, en indiquant la date et le lieu de retrait.</p>
+                                </li>
+                                <li>
+                                    <h3>Venez la chercher</h3>
+                                    <p>
+                                        {BUCHE_ORDER.pickup.map((p) => (
+                                            <span key={p.place} className={styles.pickup}>
+                                                <strong>{p.place}</strong> : à partir du {p.from}
+                                            </span>
+                                        ))}
+                                    </p>
+                                </li>
+                            </ol>
 
-                        {!closed && (
                             <div className={styles.actions}>
                                 <a href={ORDER_SMS_HREF} className="btn btn--accent btn--lg">
                                     <MessageSquare size={18} aria-hidden="true" />
@@ -134,14 +161,14 @@ export default function BuchesDeNoel() {
                                     Réserver par email
                                 </a>
                             </div>
-                        )}
 
-                        <p className={styles.questions}>
-                            Une question ? <Link href="/contact">Contactez-nous</Link>, nous vous répondons avec plaisir.
-                        </p>
-                    </motion.div>
-                </div>
-            </section>
+                            <p className={styles.questions}>
+                                Une question ? <Link href="/contact">Contactez-nous</Link>, nous vous répondons avec plaisir.
+                            </p>
+                        </motion.div>
+                    </div>
+                </section>
+            )}
         </>
     )
 }
